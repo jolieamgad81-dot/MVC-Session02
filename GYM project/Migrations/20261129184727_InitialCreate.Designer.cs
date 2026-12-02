@@ -13,7 +13,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace GYM_project.Migrations
 {
     [DbContext(typeof(GymDbContext))]
-    [Migration("20261124231741_InitialCreate")]
+    [Migration("20261129184727_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -96,7 +96,7 @@ namespace GYM_project.Migrations
 
                     b.ToTable("Members", t =>
                         {
-                            t.HasCheckConstraint("GymUser_EmailChek", "Email Like '_%@_%._%");
+                            t.HasCheckConstraint("GymUser_EmailChek", "Email LIKE '_%@_%._%'");
 
                             t.HasCheckConstraint("GymUser_PhoneChek", "Phone LIKE '01[0125][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'");
                         });
@@ -164,7 +164,7 @@ namespace GYM_project.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("DurationInDays")
+                    b.Property<int>("DurationDays")
                         .HasColumnType("int");
 
                     b.Property<bool>("IsActive")
@@ -184,7 +184,7 @@ namespace GYM_project.Migrations
 
                     b.ToTable("Plans", t =>
                         {
-                            t.HasCheckConstraint("planDurationChek", "durationBetween 1 and 365");
+                            t.HasCheckConstraint("planDurationChek", "DurationDays BETWEEN 1 AND 365");
                         });
                 });
 
@@ -232,7 +232,7 @@ namespace GYM_project.Migrations
                         {
                             t.HasCheckConstraint("sessionEndDateAfterStartDate", "EndDate>StartDate");
 
-                            t.HasCheckConstraint("sessioncapacityconstrain", "capacity belween 1 and 25");
+                            t.HasCheckConstraint("sessioncapacityconstrain", "Capacity BETWEEN 1 AND 25");
                         });
                 });
 
@@ -309,7 +309,7 @@ namespace GYM_project.Migrations
 
                     b.ToTable("Trainers", t =>
                         {
-                            t.HasCheckConstraint("GymUser_EmailChek", "Email Like '_%@_%._%")
+                            t.HasCheckConstraint("GymUser_EmailChek", "Email LIKE '_%@_%._%'")
                                 .HasName("GymUser_EmailChek1");
 
                             t.HasCheckConstraint("GymUser_PhoneChek", "Phone LIKE '01[0125][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'")

@@ -1,6 +1,8 @@
 using GYM_project.context;
 using GYM_project.Reposaterie.Classes;
 using GYM_project.Reposaterie.InterFaces;
+using GYM_project.Servecies.classes;
+using GYM_project.Servecies.InterFace;
 using Microsoft.EntityFrameworkCore;
 
 namespace GYM_project
@@ -12,16 +14,23 @@ namespace GYM_project
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+           
 
             builder.Services.AddDbContext<GymDbContext>(options=>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
-
+            builder.Services.AddControllersWithViews();
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
-            builder.Services.AddScoped<IMembershipRepository, IMembershipRepository>();
-
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddAutoMapper(opt =>
+            {
+                opt.AddProfile(new MappingProfile());
+            });
+            
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

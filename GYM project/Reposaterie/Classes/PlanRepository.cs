@@ -21,5 +21,19 @@ namespace GYM_project.Reposaterie.Classes
         {
             return await _dbContext.Plans.FindAsync([id], cancellationToken: ct);
         }
+
+        public async Task<int> UpdateAsync(CancellationToken ct)
+        {
+            try
+            {
+                return await _dbContext.SaveChangesAsync(ct);
+
+            }
+            catch (DbUpdateException ex)
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
+        }
     }
 }

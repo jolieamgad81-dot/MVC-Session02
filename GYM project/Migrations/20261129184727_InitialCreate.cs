@@ -33,7 +33,7 @@ namespace GYM_project.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Members", x => x.Id);
-                    table.CheckConstraint("GymUser_EmailChek", "Email Like '_%@_%._%");
+                    table.CheckConstraint("GymUser_EmailChek", "Email LIKE '_%@_%._%'");
                     table.CheckConstraint("GymUser_PhoneChek", "Phone LIKE '01[0125][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'");
                 });
 
@@ -45,7 +45,7 @@ namespace GYM_project.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    DurationInDays = table.Column<int>(type: "int", nullable: false),
+                    DurationDays = table.Column<int>(type: "int", nullable: false),
                     Price = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     CreateAt = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "getDate()"),
@@ -55,7 +55,7 @@ namespace GYM_project.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Plans", x => x.Id);
-                    table.CheckConstraint("planDurationChek", "durationBetween 1 and 365");
+                    table.CheckConstraint("planDurationChek", "DurationDays BETWEEN 1 AND 365");
                 });
 
             migrationBuilder.CreateTable(
@@ -81,7 +81,7 @@ namespace GYM_project.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Trainers", x => x.Id);
-                    table.CheckConstraint("GymUser_EmailChek1", "Email Like '_%@_%._%");
+                    table.CheckConstraint("GymUser_EmailChek1", "Email LIKE '_%@_%._%'");
                     table.CheckConstraint("GymUser_PhoneChek1", "Phone LIKE '01[0125][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'");
                 });
 
@@ -134,7 +134,7 @@ namespace GYM_project.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Sessions", x => x.Id);
-                    table.CheckConstraint("sessioncapacityconstrain", "capacity belween 1 and 25");
+                    table.CheckConstraint("sessioncapacityconstrain", "Capacity BETWEEN 1 AND 25");
                     table.CheckConstraint("sessionEndDateAfterStartDate", "EndDate>StartDate");
                     table.ForeignKey(
                         name: "FK_Sessions_Trainers_TrainerId",
