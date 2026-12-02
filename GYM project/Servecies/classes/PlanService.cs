@@ -1,8 +1,7 @@
-﻿using GYM_project.Entity;
+using GYM_project.Entity;
 using GYM_project.Reposaterie.InterFaces;
 using GYM_project.Servecies.InterFace;
 using GYM_project.viewModels.plans;
-using System.Numerics;
 
 namespace GYM_project.Servecies.classes
 {
@@ -19,7 +18,7 @@ namespace GYM_project.Servecies.classes
         }
         public async Task<IEnumerable<PlanViewModel>> GetAllPlansAsync(CancellationToken ct = default)
         {
-            var Plans = await _planRepository.GetAllAsync();
+            var Plans = await _planRepository.GetAllAsync(ct);
             return Plans.Select(p => new PlanViewModel()
             {
                 Id = p.Id,

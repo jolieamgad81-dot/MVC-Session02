@@ -1,13 +1,6 @@
-﻿using GYM_project.context;
-using GYM_project.Entity;
-using GYM_project.Reposaterie.Classes;
-using GYM_project.Reposaterie.InterFaces;
-using GYM_project.Servecies.classes;
 using GYM_project.Servecies.InterFace;
 using GYM_project.viewModels.plans;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using System.Numerics;
 
 namespace GYM_project.Controllers
 {
@@ -20,9 +13,9 @@ namespace GYM_project.Controllers
             _PlanService =planService;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(CancellationToken ct)
         {
-            var PlanViewModel= await _PlanService.GetAllPlansAsync();
+            var PlanViewModel= await _PlanService.GetAllPlansAsync(ct);
 
 
             return View(PlanViewModel);
@@ -31,11 +24,11 @@ namespace GYM_project.Controllers
         [HttpGet]
         public async Task<IActionResult> Edit(int id,CancellationToken ct)
         {
-            var Plan = await _PlanService.GetPlanViewModelAsync(id);
+            var Plan = await _PlanService.GetPlanViewModelAsync(id, ct);
 
             if(Plan is null )
             {
-                TempData["errormessage"] = "this plan can't be edited";
+                TempData["ErrorMessage"] = "this plan can't be edited";
                 return RedirectToAction(nameof(Index));
             }
             
@@ -54,7 +47,7 @@ namespace GYM_project.Controllers
             var result = await _PlanService.UpdatePlanAsync(id, UpdatedPlan, ct);
             if (!result )
             {
-                TempData["Errormessage"] = "plan faild to update";
+                TempData["ErrorMessage"] = "plan faild to update";
                 return RedirectToAction(nameof(Index));
             }
             TempData["SuccessMessage"] = "Plan Updated Successfully";

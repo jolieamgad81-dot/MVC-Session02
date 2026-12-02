@@ -1,4 +1,4 @@
-﻿using GYM_project.context;
+using GYM_project.context;
 using GYM_project.Entity;
 using GYM_project.Reposaterie.InterFaces;
 using Microsoft.EntityFrameworkCore;
@@ -17,9 +17,8 @@ namespace GYM_project.Reposaterie.Classes
 
         public async Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> predicate, bool tracking = false, CancellationToken ct = default)
         {
-            IQueryable<Member> query= tracking?_dbContext.Members :_dbContext.Members.AsNoTracking();
+            IQueryable<Member> query = tracking ? _dbContext.Members : _dbContext.Members.AsNoTracking();
             return await query.FirstOrDefaultAsync(predicate, ct);
-                
         }
 
         public async Task<IEnumerable<Member>> GetAllAsync(CancellationToken ct = default)
@@ -27,18 +26,13 @@ namespace GYM_project.Reposaterie.Classes
             return await _dbContext.Members.AsNoTracking().ToListAsync(ct);
         }
 
-        public Task<Member?> GetMemberWithCrruntOrUpcomingMembershipAsync(int MemberId, CancellationToken ct = default)
+        public async Task<Member?> GetMemberWithCrruntOrUpcomingMembershipAsync(int memberId, DateTime now, CancellationToken ct = default)
         {
-            throw new NotImplementedException();
+            return await _dbContext.Members
+                .AsNoTracking()
+                .Include(m => m.memberShips.Where(ms => ms.EndDate > now).OrderBy(ms => ms.StartDate).Take(1))
+                    .ThenInclude(ms => ms.Plan)
+                .FirstOrDefaultAsync(m => m.Id == memberId, ct);
         }
-
-        public async Task<Member?> GetMemberWithCrruntOrUpcomingMembershipAsync(int MemberId, DateTime now, CancellationToken ct = default)
-        {
-            return await _dbContext.Members.AsNoTracking().Include(m => m.MemberSubscriptions.Where(mp => mp.EndDate > now).OrderBy(mp => mp.StartDate).Take(1)).ThenInclude(mp => mp.Plan).FirstOrDefaultAsync(m => m.Id == Member, ct);
-        }
-        
-           
     }
-    }
- 
-
+}

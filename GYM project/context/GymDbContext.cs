@@ -6,7 +6,7 @@ namespace GYM_project.context
 {
     public class GymDbContext:DbContext
     {
-        public GymDbContext(DbContextOptions options):base(options) 
+        public GymDbContext(DbContextOptions<GymDbContext> options):base(options) 
         {
 
         }

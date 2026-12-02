@@ -1,4 +1,5 @@
 using GYM_project.context;
+using GYM_project.profil;
 using GYM_project.Reposaterie.Classes;
 using GYM_project.Reposaterie.InterFaces;
 using GYM_project.Servecies.classes;

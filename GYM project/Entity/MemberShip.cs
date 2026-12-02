@@ -8,7 +8,7 @@
         public Member Member { get; set; } = default!;
         public int PlanId { get; set; }
         public Plan Plan  { get; set; } = default!;
-        public String Status => StartDate > DateTime.Now ? "upComing" : EndDate> DateTime.Now ? "Active" : "Expired";
+        public String Status => StartDate > DateTime.Now ? "Upcoming" : EndDate> DateTime.Now ? "Active" : "Expired";
 
 
     }

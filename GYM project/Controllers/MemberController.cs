@@ -1,4 +1,4 @@
-﻿using GYM_project.Servecies.InterFace;
+using GYM_project.Servecies.InterFace;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GYM_project.Controllers
@@ -7,17 +7,17 @@ namespace GYM_project.Controllers
     {
         private readonly IMemberService _memberService;
 
-        public MemberController(IMemberService memberService) 
+        public MemberController(IMemberService memberService)
         {
             _memberService = memberService;
         }
+
         public async Task<IActionResult> Index(CancellationToken ct)
         {
-            var members=await _memberService.GetAllMembersAsync(ct);
-            return View();
-
-
+            var members = await _memberService.GetAllMembersAsync(ct);
+            return View(members);
         }
+
         public async Task<IActionResult> Details(int id, CancellationToken ct)
         {
             var member = await _memberService.GetMemberDetailsAsync(id, ct);
@@ -32,5 +32,3 @@ namespace GYM_project.Controllers
         }
     }
 }
-    
-
